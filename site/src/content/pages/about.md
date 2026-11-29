@@ -1,10 +1,8 @@
 ---
 title: About
 intro: Full Professor of Plant Pathology at the Universidade Federal de Viçosa (UFV), Brazil, working on quantitative plant disease epidemiology.
-photo: /src/assets/images/delponte_talking.jpeg
+photo: /src/assets/images/WhatsApp Image 2026-11-28 at 23.38.49.jpeg
 photoAlt: Emerson Del Ponte giving a talk
-portrait: /src/assets/images/delponte.jpeg
-portraitText: This portrait photo is available for use in promotional materials related to seminars, keynote talks, media appearances, or institutional profiles. Feel free to download and use it whenever a high-quality professional headshot is required for event programming or press releases.
 links:
   - label: ORCID
     url: https://orcid.org/0000-0003-4398-409X
@@ -14,6 +12,8 @@ links:
     url: https://www.researchgate.net/profile/Emerson-Del-Ponte/research
   - label: Lattes
     url: http://lattes.cnpq.br/9460309107496381
+portrait: /src/assets/images/delponte.jpeg
+portraitText: This portrait photo is available for use in promotional materials related to seminars, keynote talks, media appearances, or institutional profiles. Feel free to download and use it whenever a high-quality professional headshot is required for event programming or press releases.
 ---
 
 ## Resumé
