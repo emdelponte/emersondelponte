@@ -35,14 +35,14 @@ npm run build    # gera dist/
 
 ## Publicação
 
-O workflow `.github/workflows/site.yml` compila o site a cada mudança em `site/`.
-Para ele publicar no GitHub Pages:
+O workflow `.github/workflows/site.yml` compila o site a cada mudança em `site/` (verificação).
+Se um dia o site for para o GitHub Pages:
 
 1. Settings → Pages → Source: **GitHub Actions** (e o domínio personalizado, se houver).
 2. Settings → Secrets and variables → Actions → Variables: crie `DEPLOY_TARGET` = `github-pages`.
 
-Se o site for hospedado no Netlify, use *Base directory* `site`, *Build command* `npm run build`
-e *Publish directory* `site/dist`.
+O site é hospedado no Netlify: o `netlify.toml` na raiz do repositório manda o Netlify compilar
+`site/` e publicar `site/dist` a cada commit em `master` (inclusive os feitos pelo painel).
 
 Para publicar num subcaminho (ex.: `https://emdelponte.github.io/emersondelponte/`), defina
 `BASE_PATH=/emersondelponte/` e `SITE_URL=https://emdelponte.github.io` no passo de build.
