@@ -27,15 +27,17 @@ heroImages:
   - /src/assets/images/splash_orange.png
   - /src/assets/images/splash_banana.png
 stats:
-  - value: 170
-    suffix: "+"
+  - value: 190
+    suffix: +
     label: publications
-  - value: 7200
-    suffix: "+"
+  - value: 7740
+    suffix: +
     label: citations
-  - value: 46
+  - value: 47
+    suffix: ''
     label: h-index
   - value: 34
+    suffix: ''
     label: theses & postdocs supervised
 focus:
   - Plant disease epidemiology
