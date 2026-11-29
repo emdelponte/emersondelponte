@@ -1,119 +1,157 @@
-# Lab members, edited in the CMS under "Lab people".
-# Each group is shown as a section on the Lab page, in "order".
-# degree: D = doctorate, M = master's, P = postdoc
 staff:
   title: Staff
+  note: ''
   order: 1
+  former: false
   members:
     - name: Bianca Moreira Barbosa
       url: https://scholar.google.com.br/citations?hl=pt-BR&user=skRIMCIAAAAJ&view_op=list_works&sortby=pubdate
+      degree: ''
       note: Technician · PhD in Chemistry
 postdocs:
   title: Postdocs
+  note: ''
   order: 2
+  former: false
   members:
     - name: Marston Franceschini
       url: https://scholar.google.com/citations?hl=en&user=9y57PKQAAAAJ&view_op=list_works&sortby=pubdate
+      degree: D
+      note: ''
     - name: Matt Combes
       url: https://www.linkedin.com/in/matt-combes-389656239/
+      degree: D
+      note: ''
 students:
   title: Students
+  note: ''
   order: 3
+  former: false
   members:
     - name: Ricardo Gomes Tomáz
       url: https://www.linkedin.com/in/ricardo-gomes-tom%C3%A1z-0137ba189/
       degree: D
+      note: ''
     - name: Monalisa C. De Cól
       url: https://www.linkedin.com/in/monalisa-de-c%C3%B3l-62a6b31b8/
       degree: D
+      note: ''
     - name: Marcelo Henrique Oliveira Gonçalves
       url: https://www.linkedin.com/in/marcelohogon%C3%A7alves/
       degree: D
+      note: ''
     - name: Ana Carolyne C. de Carvalho
       url: https://www.linkedin.com/in/ana-carolyne-c-de-carvalho-b98b98256/
       degree: D
+      note: ''
     - name: Mary Paz Romero-Benavides
       url: https://www.linkedin.com/in/mary-paz-romero-benavides-12073a1ab/
       degree: D
+      note: ''
     - name: Igor Fernandes Erhardt
       url: https://www.linkedin.com/in/igor-fernandes-erhardt-572180232/
       degree: M
+      note: ''
     - name: Enzo Agustin Pedraza
       url: https://www.linkedin.com/in/enzo-agustin-pedraza-6ab8b734a/
       degree: M
+      note: ''
     - name: Juan Pablo Ruiz Rugeles
       url: https://www.linkedin.com/in/juan-pablo-ruiz-rugeles-56899a1a5/
       degree: M
+      note: ''
 former-ufv:
   title: Former students · UFV
+  note: ''
   order: 4
   former: true
   members:
     - name: Mary Paz Romero Benavides
       url: https://www.linkedin.com/in/mary-paz-romero-benavides-12073a1ab/
       degree: M
+      note: ''
     - name: Lila Soares Lima
       url: https://www.linkedin.com/in/lila-lima-37a51a169/
       degree: M
+      note: ''
     - name: Kaique dos Santos Alves
       url: https://twitter.com/AlvesKS_
       degree: M, D
+      note: ''
     - name: Jhonatan Paulo Barro
       url: https://twitter.com/jhonatan_barro
       degree: M, D
+      note: ''
     - name: Gustavo B. dos Santos
       url: https://www.linkedin.com/in/gustavo-bilibio-dos-santos-a85206140/
       degree: M
+      note: ''
     - name: Ignácio Cazón
       url: https://twitter.com/li_cazon
       degree: D
+      note: ''
     - name: João Paulo Ascari
       url: https://twitter.com/Joao_P_Ascari
       degree: D
+      note: ''
     - name: Sheila M. P. Andrade
       url: https://twitter.com/sheilaandrade46
       degree: M
+      note: ''
     - name: Maíra R. Duffeck
       url: https://twitter.com/MahDuffeck
       degree: M, D
+      note: ''
     - name: Franklin J. Machado
       url: http://www.dfp.ufv.br/departamento/docentes/franklin-jackson-machado/
       degree: M, D
+      note: ''
     - name: Caroline F. Ávila
       url: https://www.linkedin.com/in/caroline-fernanda-de-avila/
       degree: M
+      note: ''
 former-ufrgs:
   title: Former students · UFRGS
+  note: ''
   order: 5
   former: true
   members:
     - name: Paulo R. Kuhnem
       url: https://www.linkedin.com/in/paulo-roberto-kuhnem-junior-81871b7a/
       degree: D
+      note: ''
     - name: Larissa B. Gomes
       url: https://www.linkedin.com/in/larissa-bitencourt-gomes-9a9138151/
       degree: M
+      note: ''
     - name: Camila P. Nicolli
       url: https://scholar.google.com/citations?hl=en&user=oRAnEDgAAAAJ&view_op=list_works&sortby=pubdate
       degree: M
+      note: ''
     - name: Leilane S. D'Ávila
       url: https://scholar.google.com.br/citations?hl=pt-BR&user=SX5_arwAAAAJ&view_op=list_works&sortby=pubdate
       degree: M
+      note: ''
     - name: Felipe Dalla Lana
       url: https://twitter.com/felipedallalana
       degree: M
+      note: ''
     - name: André A. Schwanck
       url: https://scholar.google.com/citations?hl=pt-BR&user=nNkzz1YAAAAJ&view_op=list_works&sortby=pubdate
       degree: M
+      note: ''
     - name: Raquel Stumpf
       url: https://www.linkedin.com/in/raquel-stumpf-057a098b/
       degree: M
+      note: ''
     - name: Paula Astolfi
       url: https://www.linkedin.com/in/paula-astolfi-a0540330/
       degree: M
+      note: ''
     - name: Piérri Spolti
       url: https://twitter.com/SpoltiPierri
       degree: M, D
+      note: ''
 former-professional:
   title: Former students · UFV Professional Master's
   note: Professional Master's Program in Plant Health Defense
@@ -121,26 +159,56 @@ former-professional:
   former: true
   members:
     - name: Ana Paula de Souza Lima
+      url: ''
+      degree: ''
+      note: ''
     - name: Evandro Puhl de Melo
+      url: ''
+      degree: ''
+      note: ''
     - name: Tiago de Sá Cardoso
+      url: ''
+      degree: ''
+      note: ''
     - name: Marlon Michel A. Moreira Neto
+      url: ''
+      degree: ''
+      note: ''
     - name: Ana Paula Vicenzi
+      url: ''
+      degree: ''
+      note: ''
     - name: Leonardo H. M. do Carmo
+      url: ''
+      degree: ''
+      note: ''
     - name: Leonardo M. Antonello
+      url: ''
+      degree: ''
+      note: ''
     - name: Karine da Costa M. Gonçalves
+      url: ''
+      degree: ''
+      note: ''
 former-postdocs:
   title: Former postdocs
+  note: ''
   order: 7
   former: true
   members:
     - name: Camila P. Nicolli
       url: https://scholar.google.com/citations?hl=en&user=oRAnEDgAAAAJ&view_op=list_works&sortby=pubdate
+      degree: ''
       note: UFV
     - name: Gláucia Moreira
+      url: ''
+      degree: ''
       note: UFV
     - name: Lucas Abreu
       url: https://www.dfp.ufv.br/departamento/docentes/lucas-m-abreu/
+      degree: ''
       note: UFV
     - name: Juliano dos Santos
       url: http://lattes.cnpq.br/7345271227384030
+      degree: ''
       note: UFRGS, 2009–10
