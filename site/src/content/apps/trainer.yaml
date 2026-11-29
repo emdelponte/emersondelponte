@@ -1,0 +1,6 @@
+title: "Trainer"
+description: "A training tool for increasing the accuracy of visual assessments of plant disease severity."
+url: https://edelponte.shinyapps.io/trainer
+image: ../../assets/images/app_trainer.png
+tags: [Phytopathometry, Teaching]
+order: 1

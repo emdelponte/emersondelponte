@@ -1,0 +1,146 @@
+# Lab members, edited in the CMS under "Lab people".
+# Each group is shown as a section on the Lab page, in "order".
+# degree: D = doctorate, M = master's, P = postdoc
+staff:
+  title: Staff
+  order: 1
+  members:
+    - name: Bianca Moreira Barbosa
+      url: https://scholar.google.com.br/citations?hl=pt-BR&user=skRIMCIAAAAJ&view_op=list_works&sortby=pubdate
+      note: Technician · PhD in Chemistry
+postdocs:
+  title: Postdocs
+  order: 2
+  members:
+    - name: Marston Franceschini
+      url: https://scholar.google.com/citations?hl=en&user=9y57PKQAAAAJ&view_op=list_works&sortby=pubdate
+    - name: Matt Combes
+      url: https://www.linkedin.com/in/matt-combes-389656239/
+students:
+  title: Students
+  order: 3
+  members:
+    - name: Ricardo Gomes Tomáz
+      url: https://www.linkedin.com/in/ricardo-gomes-tom%C3%A1z-0137ba189/
+      degree: D
+    - name: Monalisa C. De Cól
+      url: https://www.linkedin.com/in/monalisa-de-c%C3%B3l-62a6b31b8/
+      degree: D
+    - name: Marcelo Henrique Oliveira Gonçalves
+      url: https://www.linkedin.com/in/marcelohogon%C3%A7alves/
+      degree: D
+    - name: Ana Carolyne C. de Carvalho
+      url: https://www.linkedin.com/in/ana-carolyne-c-de-carvalho-b98b98256/
+      degree: D
+    - name: Mary Paz Romero-Benavides
+      url: https://www.linkedin.com/in/mary-paz-romero-benavides-12073a1ab/
+      degree: D
+    - name: Igor Fernandes Erhardt
+      url: https://www.linkedin.com/in/igor-fernandes-erhardt-572180232/
+      degree: M
+    - name: Enzo Agustin Pedraza
+      url: https://www.linkedin.com/in/enzo-agustin-pedraza-6ab8b734a/
+      degree: M
+    - name: Juan Pablo Ruiz Rugeles
+      url: https://www.linkedin.com/in/juan-pablo-ruiz-rugeles-56899a1a5/
+      degree: M
+former-ufv:
+  title: Former students · UFV
+  order: 4
+  former: true
+  members:
+    - name: Mary Paz Romero Benavides
+      url: https://www.linkedin.com/in/mary-paz-romero-benavides-12073a1ab/
+      degree: M
+    - name: Lila Soares Lima
+      url: https://www.linkedin.com/in/lila-lima-37a51a169/
+      degree: M
+    - name: Kaique dos Santos Alves
+      url: https://twitter.com/AlvesKS_
+      degree: M, D
+    - name: Jhonatan Paulo Barro
+      url: https://twitter.com/jhonatan_barro
+      degree: M, D
+    - name: Gustavo B. dos Santos
+      url: https://www.linkedin.com/in/gustavo-bilibio-dos-santos-a85206140/
+      degree: M
+    - name: Ignácio Cazón
+      url: https://twitter.com/li_cazon
+      degree: D
+    - name: João Paulo Ascari
+      url: https://twitter.com/Joao_P_Ascari
+      degree: D
+    - name: Sheila M. P. Andrade
+      url: https://twitter.com/sheilaandrade46
+      degree: M
+    - name: Maíra R. Duffeck
+      url: https://twitter.com/MahDuffeck
+      degree: M, D
+    - name: Franklin J. Machado
+      url: http://www.dfp.ufv.br/departamento/docentes/franklin-jackson-machado/
+      degree: M, D
+    - name: Caroline F. Ávila
+      url: https://www.linkedin.com/in/caroline-fernanda-de-avila/
+      degree: M
+former-ufrgs:
+  title: Former students · UFRGS
+  order: 5
+  former: true
+  members:
+    - name: Paulo R. Kuhnem
+      url: https://www.linkedin.com/in/paulo-roberto-kuhnem-junior-81871b7a/
+      degree: D
+    - name: Larissa B. Gomes
+      url: https://www.linkedin.com/in/larissa-bitencourt-gomes-9a9138151/
+      degree: M
+    - name: Camila P. Nicolli
+      url: https://scholar.google.com/citations?hl=en&user=oRAnEDgAAAAJ&view_op=list_works&sortby=pubdate
+      degree: M
+    - name: Leilane S. D'Ávila
+      url: https://scholar.google.com.br/citations?hl=pt-BR&user=SX5_arwAAAAJ&view_op=list_works&sortby=pubdate
+      degree: M
+    - name: Felipe Dalla Lana
+      url: https://twitter.com/felipedallalana
+      degree: M
+    - name: André A. Schwanck
+      url: https://scholar.google.com/citations?hl=pt-BR&user=nNkzz1YAAAAJ&view_op=list_works&sortby=pubdate
+      degree: M
+    - name: Raquel Stumpf
+      url: https://www.linkedin.com/in/raquel-stumpf-057a098b/
+      degree: M
+    - name: Paula Astolfi
+      url: https://www.linkedin.com/in/paula-astolfi-a0540330/
+      degree: M
+    - name: Piérri Spolti
+      url: https://twitter.com/SpoltiPierri
+      degree: M, D
+former-professional:
+  title: Former students · UFV Professional Master's
+  note: Professional Master's Program in Plant Health Defense
+  order: 6
+  former: true
+  members:
+    - name: Ana Paula de Souza Lima
+    - name: Evandro Puhl de Melo
+    - name: Tiago de Sá Cardoso
+    - name: Marlon Michel A. Moreira Neto
+    - name: Ana Paula Vicenzi
+    - name: Leonardo H. M. do Carmo
+    - name: Leonardo M. Antonello
+    - name: Karine da Costa M. Gonçalves
+former-postdocs:
+  title: Former postdocs
+  order: 7
+  former: true
+  members:
+    - name: Camila P. Nicolli
+      url: https://scholar.google.com/citations?hl=en&user=oRAnEDgAAAAJ&view_op=list_works&sortby=pubdate
+      note: UFV
+    - name: Gláucia Moreira
+      note: UFV
+    - name: Lucas Abreu
+      url: https://www.dfp.ufv.br/departamento/docentes/lucas-m-abreu/
+      note: UFV
+    - name: Juliano dos Santos
+      url: http://lattes.cnpq.br/7345271227384030
+      note: UFRGS, 2009–10

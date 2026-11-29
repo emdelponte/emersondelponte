@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+
+// Renders a content image that may be either a repo file (optimized) or an external URL.
+interface Props {
+  src: ImageMetadata | string;
+  alt: string;
+  width: number;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+}
+const { src, alt, width, class: className, loading = 'lazy' } = Astro.props;
+---
+
+{
+  typeof src === 'string' ? (
+    <img src={src} alt={alt} width={width} class={className} loading={loading} decoding="async" />
+  ) : (
+    <Image src={src} alt={alt} width={width} densities={[1, 2]} class={className} loading={loading} />
+  )
+}

@@ -1,0 +1,47 @@
+name: Emerson Del Ponte
+shortName: E. M. Del Ponte
+role: Professor · Plant Pathology · Epidemiology
+institution: Universidade Federal de Viçosa
+tagline: Quantitative plant disease epidemiology, from data to decisions.
+email: delponte@ufv.br
+socials:
+  - label: GitHub
+    url: https://github.com/emdelponte
+    icon: github
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/emerson-m-del-ponte-61678ba1/
+    icon: linkedin
+  - label: Email
+    url: mailto:delponte@ufv.br
+    icon: mail
+  - label: Google Scholar
+    url: https://scholar.google.com.br/citations?user=LgNDabAAAAAJ&hl=en
+    icon: scholar
+  - label: ORCID
+    url: https://orcid.org/0000-0003-4398-409X
+    icon: orcid
+heroImages:
+  - ../../assets/images/splash.png
+  - ../../assets/images/splash_soybean.png
+  - ../../assets/images/splash_corn.png
+  - ../../assets/images/splash_orange.png
+  - ../../assets/images/splash_banana.png
+stats:
+  - value: 170
+    suffix: "+"
+    label: publications
+  - value: 7200
+    suffix: "+"
+    label: citations
+  - value: 46
+    label: h-index
+  - value: 34
+    label: theses & postdocs supervised
+focus:
+  - Plant disease epidemiology
+  - Phytopathometry
+  - Meta-analysis
+  - Disease modelling & risk prediction
+  - Fungicide performance & profitability
+  - Data science with R
+  - Open & reproducible science

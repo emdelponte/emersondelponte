@@ -1,0 +1,56 @@
+---
+import { siGithub, siGooglescholar, siOrcid, siResearchgate, siYoutube } from 'simple-icons';
+import { faLinkedin } from '@fortawesome/free-brands-svg-icons';
+
+// UI icons come from lucide (stroke), brand icons from simple-icons / Font Awesome (fill).
+const lucide = import.meta.glob('/node_modules/lucide-static/icons/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+  label?: string;
+}
+
+const { name, size = 20, class: className, label } = Astro.props;
+
+const brands: Record<string, { viewBox: string; path: string }> = {
+  github: { viewBox: '0 0 24 24', path: siGithub.path },
+  scholar: { viewBox: '0 0 24 24', path: siGooglescholar.path },
+  orcid: { viewBox: '0 0 24 24', path: siOrcid.path },
+  researchgate: { viewBox: '0 0 24 24', path: siResearchgate.path },
+  youtube: { viewBox: '0 0 24 24', path: siYoutube.path },
+  linkedin: { viewBox: `0 0 ${faLinkedin.icon[0]} ${faLinkedin.icon[1]}`, path: faLinkedin.icon[4] as string },
+};
+
+const brand = brands[name];
+let inner = '';
+if (!brand) {
+  const raw = lucide[`/node_modules/lucide-static/icons/${name}.svg`];
+  if (!raw) throw new Error(`Unknown icon: ${name}`);
+  inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+}
+const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' };
+---
+
+{
+  brand ? (
+    <svg class:list={['icon', className]} width={size} height={size} viewBox={brand.viewBox} fill="currentColor" {...a11y}>
+      <path d={brand.path} />
+    </svg>
+  ) : (
+    <svg
+      class:list={['icon', className]}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      {...a11y}
+      set:html={inner}
+    />
+  )
+}

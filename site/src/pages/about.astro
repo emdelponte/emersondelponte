@@ -1,0 +1,132 @@
+---
+import { getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+const page = (await getEntry('pages', 'about'))!;
+const { Content } = await render(page);
+const { title, intro, photo, photoAlt, portrait, portraitText, links } = page.data;
+---
+
+<BaseLayout title={title} description={intro} image={photo}>
+  <section class="page-head">
+    <div class="container about-head">
+      <div>
+        <p class="eyebrow">About</p>
+        <h1 class="reveal">Emerson <span class="script accent">Del Ponte</span></h1>
+        {intro && <p class="reveal" style="--delay:.1s">{intro}</p>}
+        <div class="links reveal" style="--delay:.2s">
+          {
+            links.map((l) => (
+              <a class="chip" href={l.url}>
+                {l.label} <Icon name="arrow-up-right" size={14} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      {photo && <Image src={photo} alt={photoAlt ?? ''} width={720} densities={[1, 2]} class="photo reveal" loading="eager" />}
+    </div>
+  </section>
+
+  <section class="narrow prose about-body">
+    <Content />
+  </section>
+
+  {
+    portrait && (
+      <section class="narrow">
+        <div class="card portrait reveal">
+          <Image src={portrait} alt="Emerson Del Ponte, portrait" width={320} densities={[1, 2]} />
+          <div>
+            <h2>Portrait</h2>
+            {portraitText && <p>{portraitText}</p>}
+            <a class="btn" href={portrait.src} download="emerson-del-ponte.jpg">
+              <Icon name="download" size={18} /> Download photo
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .about-head {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .accent {
+    color: var(--accent);
+    font-size: 1.25em;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .links .chip {
+    text-decoration: none;
+  }
+
+  .about-head :global(.photo) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    filter: saturate(0.9);
+  }
+
+  .about-body :global(h2) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .about-body :global(h2)::before {
+    content: '';
+    width: 28px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+  }
+
+  .portrait {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 28px;
+    align-items: center;
+    padding: 24px;
+    margin-top: 48px;
+  }
+
+  .portrait :global(img) {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .portrait h2 {
+    margin: 0 0 8px;
+  }
+
+  .portrait p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0 0 16px;
+  }
+
+  @media (max-width: 760px) {
+    .about-head,
+    .portrait {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

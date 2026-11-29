@@ -1,0 +1,139 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import Icon from '../../components/Icon.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+
+<BaseLayout title="Posts" description="Notes on plant pathology, epidemiology, academia and open science.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Blog</p>
+      <h1>Posts</h1>
+      <p>Notes on plant pathology, epidemiology, academic life and open science, in English and Portuguese.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="toolbar">
+      <label class="search">
+        <Icon name="search" size={18} />
+        <span class="sr-only">Search posts</span>
+        <input type="search" placeholder="Search posts…" data-search-input />
+      </label>
+      <div class="filters" role="group" aria-label="Filter posts">
+        <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="lang:en">English</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="lang:pt">Português</button>
+        {tags.map((t) => <button type="button" class="chip" aria-pressed="false" data-filter={`tag:${t}`}>{t}</button>)}
+      </div>
+    </div>
+    <p class="count" aria-live="polite"><span data-count>{posts.length}</span> posts</p>
+    <div class="grid" data-posts>
+      {posts.map((p, i) => <PostCard post={p} class="reveal" style={`--delay:${(i % 3) * 0.08}s`} />)}
+    </div>
+    <p class="empty" hidden data-empty>No posts match your search.</p>
+  </section>
+</BaseLayout>
+
+<script>
+  function initPosts() {
+    const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+    if (!input) return;
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-posts] > .post-card')];
+    let filter = 'all';
+    const apply = () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((c) => {
+        const [kind, value] = filter.split(':');
+        const okFilter =
+          filter === 'all' || (kind === 'lang' ? c.dataset.lang === value : (c.dataset.tags ?? '').split('|').includes(value));
+        const ok = okFilter && (!q || (c.dataset.search ?? '').includes(q));
+        c.hidden = !ok;
+        if (ok) {
+          shown++;
+          c.classList.add('is-visible');
+        }
+      });
+      document.querySelector('[data-count]')!.textContent = String(shown);
+      document.querySelector<HTMLElement>('[data-empty]')!.hidden = shown > 0;
+    };
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        filter = chip.dataset.filter!;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        apply();
+      }),
+    );
+    input.addEventListener('input', apply);
+  }
+  document.addEventListener('astro:page-load', initPosts);
+</script>
+
+<style>
+  .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 420px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  .search input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .count {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 24px;
+  }
+
+  .grid :global([hidden]) {
+    display: none !important;
+  }
+
+  .empty {
+    color: var(--text-muted);
+    padding: 40px 0;
+    text-align: center;
+  }
+</style>
