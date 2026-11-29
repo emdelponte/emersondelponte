@@ -1,0 +1,320 @@
+# Sveltia CMS configuration: https://sveltiacms.app/en/docs
+# Every save is a commit to the repository; the GitHub Action then rebuilds and publishes the site.
+# Field names must match src/content.config.ts.
+
+backend:
+  name: github
+  repo: emdelponte/emersondelponte
+  branch: master
+  commit_messages:
+    create: 'Create {{collection}} “{{slug}}”'
+    update: 'Update {{collection}} “{{slug}}”'
+    delete: 'Delete {{collection}} “{{slug}}”'
+    uploadMedia: 'Upload “{{path}}”'
+    deleteMedia: 'Delete “{{path}}”'
+
+site_url: https://emersondelponte.com
+display_url: https://emersondelponte.com
+logo_url: /favicon.svg
+
+# Shared images (apps, books, pages, home). Paths are written relative to the content files.
+media_folder: site/src/assets/images
+public_folder: ../../assets/images
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    description: Blog posts. Each post lives in its own folder with its images.
+    folder: site/src/content/posts
+    path: '{{slug}}/index'
+    slug: '{{year}}-{{month}}-{{day}}-{{title}}'
+    extension: md
+    format: frontmatter
+    create: true
+    # Images uploaded in a post are stored next to the post
+    media_folder: ''
+    public_folder: ''
+    summary: '{{date | date("YYYY-MM-DD")}} · {{title}}'
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    view_filters:
+      - label: Português
+        field: lang
+        pattern: pt
+      - label: English
+        field: lang
+        pattern: en
+      - label: Drafts
+        field: draft
+        pattern: true
+    preview_path: posts/{{dirname}}/
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD }
+      - { name: description, label: Summary (optional), widget: text, required: false, hint: 'Shown on cards and in link previews. If empty, the first paragraph is used.' }
+      - { name: authors, label: Authors, widget: list, default: [Emerson Del Ponte] }
+      - name: lang
+        label: Language
+        widget: select
+        default: pt
+        options:
+          - { label: Português, value: pt }
+          - { label: English, value: en }
+      - { name: tags, label: Tags, widget: list, default: [Academia], hint: 'For example: Academia, Plant Pathology' }
+      - { name: image, label: Cover image, widget: image, required: false }
+      - { name: aiDeclaration, label: Show AI-assistance note, widget: boolean, default: false }
+      - { name: draft, label: Draft (hidden from the site), widget: boolean, default: false }
+      - { name: body, label: Text, widget: markdown }
+
+  - name: pages
+    label: Pages
+    description: Text of the About and Lab pages.
+    files:
+      - name: about
+        label: About
+        file: site/src/content/pages/about.md
+        format: frontmatter
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: intro, label: Introduction, widget: text }
+          - { name: photo, label: Header photo, widget: image }
+          - { name: photoAlt, label: Header photo description, widget: string, required: false }
+          - name: links
+            label: Profile links
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: URL, widget: string }
+          - { name: body, label: Text, widget: markdown }
+          - { name: portrait, label: Portrait (downloadable), widget: image, required: false }
+          - { name: portraitText, label: Portrait text, widget: text, required: false }
+      - name: lab
+        label: Lab
+        file: site/src/content/pages/lab.md
+        format: frontmatter
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: intro, label: Introduction, widget: text }
+          - { name: body, label: Research text, widget: markdown }
+
+  - name: people
+    label: Lab people
+    description: Current members and alumni shown on the Lab page.
+    files:
+      - name: people
+        label: Lab people
+        file: site/src/content/people.yaml
+        format: yaml
+        fields:
+          - name: staff
+            label: "Staff"
+            widget: object
+            fields:
+              - { name: title, label: Section title, widget: string }
+              - { name: note, label: Note, widget: string, required: false }
+              - { name: order, label: Order on the page, widget: number, value_type: int }
+              - { name: former, label: Alumni section (collapsed list), widget: boolean, default: false }
+              - name: members
+                label: Members
+                widget: list
+                summary: '{{name}}'
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: url, label: 'Link (LinkedIn, Scholar…)', widget: string, required: false }
+                  - { name: degree, label: 'Degree (D = PhD, M = MSc, "M, D" = both)', widget: string, required: false }
+                  - { name: note, label: Note, widget: string, required: false }
+          - name: postdocs
+            label: "Postdocs"
+            widget: object
+            fields:
+              - { name: title, label: Section title, widget: string }
+              - { name: note, label: Note, widget: string, required: false }
+              - { name: order, label: Order on the page, widget: number, value_type: int }
+              - { name: former, label: Alumni section (collapsed list), widget: boolean, default: false }
+              - name: members
+                label: Members
+                widget: list
+                summary: '{{name}}'
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: url, label: 'Link (LinkedIn, Scholar…)', widget: string, required: false }
+                  - { name: degree, label: 'Degree (D = PhD, M = MSc, "M, D" = both)', widget: string, required: false }
+                  - { name: note, label: Note, widget: string, required: false }
+          - name: students
+            label: "Students"
+            widget: object
+            fields:
+              - { name: title, label: Section title, widget: string }
+              - { name: note, label: Note, widget: string, required: false }
+              - { name: order, label: Order on the page, widget: number, value_type: int }
+              - { name: former, label: Alumni section (collapsed list), widget: boolean, default: false }
+              - name: members
+                label: Members
+                widget: list
+                summary: '{{name}}'
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: url, label: 'Link (LinkedIn, Scholar…)', widget: string, required: false }
+                  - { name: degree, label: 'Degree (D = PhD, M = MSc, "M, D" = both)', widget: string, required: false }
+                  - { name: note, label: Note, widget: string, required: false }
+          - name: former-ufv
+            label: "Former students · UFV"
+            widget: object
+            fields:
+              - { name: title, label: Section title, widget: string }
+              - { name: note, label: Note, widget: string, required: false }
+              - { name: order, label: Order on the page, widget: number, value_type: int }
+              - { name: former, label: Alumni section (collapsed list), widget: boolean, default: false }
+              - name: members
+                label: Members
+                widget: list
+                summary: '{{name}}'
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: url, label: 'Link (LinkedIn, Scholar…)', widget: string, required: false }
+                  - { name: degree, label: 'Degree (D = PhD, M = MSc, "M, D" = both)', widget: string, required: false }
+                  - { name: note, label: Note, widget: string, required: false }
+          - name: former-ufrgs
+            label: "Former students · UFRGS"
+            widget: object
+            fields:
+              - { name: title, label: Section title, widget: string }
+              - { name: note, label: Note, widget: string, required: false }
+              - { name: order, label: Order on the page, widget: number, value_type: int }
+              - { name: former, label: Alumni section (collapsed list), widget: boolean, default: false }
+              - name: members
+                label: Members
+                widget: list
+                summary: '{{name}}'
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: url, label: 'Link (LinkedIn, Scholar…)', widget: string, required: false }
+                  - { name: degree, label: 'Degree (D = PhD, M = MSc, "M, D" = both)', widget: string, required: false }
+                  - { name: note, label: Note, widget: string, required: false }
+          - name: former-professional
+            label: "Former students · Professional Master's"
+            widget: object
+            fields:
+              - { name: title, label: Section title, widget: string }
+              - { name: note, label: Note, widget: string, required: false }
+              - { name: order, label: Order on the page, widget: number, value_type: int }
+              - { name: former, label: Alumni section (collapsed list), widget: boolean, default: false }
+              - name: members
+                label: Members
+                widget: list
+                summary: '{{name}}'
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: url, label: 'Link (LinkedIn, Scholar…)', widget: string, required: false }
+                  - { name: degree, label: 'Degree (D = PhD, M = MSc, "M, D" = both)', widget: string, required: false }
+                  - { name: note, label: Note, widget: string, required: false }
+          - name: former-postdocs
+            label: "Former postdocs"
+            widget: object
+            fields:
+              - { name: title, label: Section title, widget: string }
+              - { name: note, label: Note, widget: string, required: false }
+              - { name: order, label: Order on the page, widget: number, value_type: int }
+              - { name: former, label: Alumni section (collapsed list), widget: boolean, default: false }
+              - name: members
+                label: Members
+                widget: list
+                summary: '{{name}}'
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: url, label: 'Link (LinkedIn, Scholar…)', widget: string, required: false }
+                  - { name: degree, label: 'Degree (D = PhD, M = MSc, "M, D" = both)', widget: string, required: false }
+                  - { name: note, label: Note, widget: string, required: false }
+
+  - name: books
+    label: Books
+    label_singular: Book
+    folder: site/src/content/books
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{title}}'
+    summary: '{{title}}'
+    sortable_fields:
+      fields: [order, title]
+      default:
+        field: order
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: year, label: Year, widget: number, value_type: int, required: false }
+      - { name: role, label: My role, widget: string, required: false, hint: 'For example: Author, Co-editor' }
+      - { name: url, label: Book link, widget: string }
+      - { name: cover, label: Cover, widget: image, hint: Upload a file or paste an image URL. }
+      - name: links
+        label: Buttons
+        widget: list
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: url, label: URL, widget: string }
+      - { name: order, label: Order (1 = first), widget: number, value_type: int, default: 10 }
+      - { name: body, label: Description, widget: markdown }
+
+  - name: apps
+    label: Apps
+    label_singular: App
+    folder: site/src/content/apps
+    extension: yaml
+    format: yaml
+    create: true
+    slug: '{{title}}'
+    summary: '{{title}}'
+    sortable_fields:
+      fields: [order, title]
+      default:
+        field: order
+    fields:
+      - { name: title, label: Name, widget: string }
+      - { name: description, label: Short description, widget: text }
+      - { name: url, label: App link, widget: string }
+      - { name: image, label: Screenshot, widget: image }
+      - { name: tags, label: Tags, widget: list, required: false, hint: 'Used for the filter buttons, e.g. Risk prediction, Database, Teaching' }
+      - { name: order, label: Order (1 = first), widget: number, value_type: int, default: 10 }
+
+  - name: settings
+    label: Home & profile
+    description: Name, social links, home page photos, numbers and research topics.
+    files:
+      - name: site
+        label: Home & profile
+        file: site/src/content/settings/site.yaml
+        format: yaml
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: shortName, label: Short name (header), widget: string }
+          - { name: role, label: Role, widget: string }
+          - { name: institution, label: Institution, widget: string }
+          - { name: tagline, label: Tagline (home page), widget: string }
+          - { name: email, label: Email, widget: string }
+          - name: socials
+            label: Social links
+            widget: list
+            summary: '{{label}}'
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: URL, widget: string }
+              - name: icon
+                label: Icon
+                widget: select
+                options: [github, linkedin, mail, scholar, orcid, researchgate, youtube]
+          - name: heroImages
+            label: Home page photos (rotating)
+            widget: list
+            field: { name: image, label: Photo, widget: image }
+          - name: stats
+            label: Numbers on the home page
+            widget: list
+            summary: '{{value}}{{suffix}} {{label}}'
+            fields:
+              - { name: value, label: Number, widget: number, value_type: int }
+              - { name: suffix, label: Suffix (e.g. +), widget: string, required: false }
+              - { name: label, label: Label, widget: string }
+          - { name: focus, label: Research topics, widget: list }

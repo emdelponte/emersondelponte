@@ -1,0 +1,373 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import { url } from '../lib/utils';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata;
+  overHero?: boolean;
+}
+
+const settings = (await getEntry('settings', 'site'))!.data;
+const { title, description = `${settings.name}: ${settings.role}, ${settings.institution}. ${settings.tagline}`, image, overHero = false } = Astro.props;
+const pageTitle = title ? `${title} · ${settings.name}` : settings.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL((await getImage({ src: image ?? settings.heroImages[0], width: 1200, format: 'jpg' })).src, Astro.site);
+
+const nav = [
+  { href: '/', label: 'Home', icon: 'house' },
+  { href: '/about/', label: 'About', icon: 'user' },
+  { href: '/lab/', label: 'Lab', icon: 'flask-conical' },
+  { href: '/resources/', label: 'Resources', icon: 'layout-grid' },
+  { href: '/posts/', label: 'Posts', icon: 'newspaper' },
+];
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={settings.name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={`${settings.name} · Posts`} href={url('/rss.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={settings.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0d1520" />
+    <script is:inline>
+      // Runs before paint (and after every page swap) so the saved theme never flashes.
+      function applyTheme(doc) {
+        let theme = 'dark';
+        try {
+          theme = localStorage.getItem('theme') || 'dark';
+        } catch (e) {}
+        doc.documentElement.dataset.theme = theme;
+        doc.documentElement.classList.add('js');
+      }
+      applyTheme(document);
+      document.addEventListener('astro:before-swap', (e) => applyTheme(e.newDocument));
+    </script>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip sr-only" href="#main">Skip to content</a>
+    <header class:list={['site-header', { 'over-hero': overHero }]} transition:persist="header">
+      <div class="container header-inner">
+        <a href={url('/')} class="brand" aria-label={`${settings.name}, home`}>
+          <Logo />
+          <span>{settings.shortName}</span>
+        </a>
+        <nav class="top-nav" aria-label="Main">
+          {
+            nav.map((item) => (
+              <a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <Icon name="sun" class="sun" />
+          <Icon name="moon" class="moon" />
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-name script">{settings.name}</p>
+          <p class="footer-sub">{settings.role}<br />{settings.institution}</p>
+        </div>
+        <div class="footer-social">
+          {
+            settings.socials.map((s) => (
+              <a href={s.url} aria-label={s.label} title={s.label}>
+                <Icon name={s.icon} size={20} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <p class="container footer-note">© {new Date().getFullYear()} {settings.name} · <a href={url('/rss.xml')}>RSS</a></p>
+    </footer>
+
+    <nav class="tab-bar" aria-label="Main (mobile)">
+      {
+        nav.map((item) => (
+          <a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+            <Icon name={item.icon} size={22} />
+            <span>{item.label}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </body>
+</html>
+
+<script>
+  function setup() {
+    // Theme toggle
+    const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
+    if (toggle && !toggle.dataset.bound) {
+      toggle.dataset.bound = '1';
+      toggle.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    }
+
+    // Header turns solid once the page scrolls
+    const header = document.querySelector('.site-header');
+    const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Keep the persisted header's active link in sync after client-side navigation
+    const path = location.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+    document.querySelectorAll<HTMLAnchorElement>('.top-nav a').forEach((a) => {
+      const href = a.getAttribute('href')!.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+      const active = href === '/' ? path === '/' : path.startsWith(href);
+      if (active) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    header?.classList.toggle('over-hero', !!document.querySelector('[data-hero]'));
+
+    // External links open in a new tab
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((a) => {
+      if (a.host !== location.host) {
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
+    });
+
+    // Reveal elements as they scroll into view
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible');
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => io.observe(el));
+  }
+
+  document.addEventListener('astro:page-load', setup);
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--nav-h);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s, border-color 0.3s, color 0.3s;
+  }
+
+  .site-header.over-hero:not(.scrolled) {
+    background: transparent;
+    border-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: #fff;
+  }
+
+  .header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .brand:hover {
+    color: inherit;
+  }
+
+  .top-nav {
+    margin-left: auto;
+    display: flex;
+    gap: 4px;
+  }
+
+  .top-nav a {
+    position: relative;
+    padding: 8px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    opacity: 0.8;
+  }
+
+  .top-nav a:hover {
+    opacity: 1;
+    color: inherit;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  .top-nav a[aria-current='page'] {
+    opacity: 1;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  :global([data-theme='dark']) .theme-toggle :global(.moon),
+  :global([data-theme='light']) .theme-toggle :global(.sun) {
+    display: none;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 64px;
+    padding: 40px 0 24px;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .footer-name {
+    font-size: 2.2rem;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .footer-sub {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin: 8px 0 0;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 8px;
+  }
+
+  .footer-social a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s var(--ease), border-color 0.2s, color 0.2s;
+  }
+
+  .footer-social a:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+
+  .footer-note {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 24px;
+  }
+
+  .tab-bar {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .top-nav {
+      display: none;
+    }
+
+    .theme-toggle {
+      margin-left: auto;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 50;
+      padding-bottom: env(safe-area-inset-bottom);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: saturate(160%) blur(14px);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      border-top: 1px solid var(--border);
+    }
+
+    .tab-bar a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 8px 0 6px;
+      font-size: 0.68rem;
+      text-decoration: none;
+      color: var(--text-muted);
+    }
+
+    .tab-bar a[aria-current='page'] {
+      color: var(--accent);
+    }
+
+    .site-footer {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+  }
+</style>

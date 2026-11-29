@@ -1,0 +1,6 @@
+title: "FGSC database"
+description: "A georeferenced database of isolates of the Fusarium graminearum clade."
+url: https://edelponte.shinyapps.io/fgscdb
+image: ../../assets/images/app_fgscdb.png
+tags: [Database, Fusarium]
+order: 4

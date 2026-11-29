@@ -1,0 +1,6 @@
+title: "TraineR2"
+description: "A training tool to increase the accuracy of severity estimates using photos."
+url: https://delponte.shinyapps.io/traineR2/
+image: ../../assets/images/app_trainer2.png
+tags: [Phytopathometry, Teaching]
+order: 5

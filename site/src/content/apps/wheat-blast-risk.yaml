@@ -1,0 +1,6 @@
+title: "Wheat blast risk"
+description: "Platform for assessing the risk of wheat blast epidemics in near real time."
+url: https://fitopatologiaufv.shinyapps.io/brusone/
+image: ../../assets/images/app_brusone.png
+tags: [Risk prediction]
+order: 7

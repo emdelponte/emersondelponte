@@ -1,0 +1,473 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PostCard from '../components/PostCard.astro';
+import Cover from '../components/Cover.astro';
+import { url } from '../lib/utils';
+
+const settings = (await getEntry('settings', 'site'))!.data;
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const books = (await getCollection('books')).sort((a, b) => a.data.order - b.data.order);
+const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.order);
+const [first, ...rest] = settings.name.split(' ');
+---
+
+<BaseLayout overHero>
+  <section class="hero" data-hero>
+    <div class="hero-slides" aria-hidden="true">
+      {
+        settings.heroImages.map((img, i) => (
+          <Image src={img} alt="" widths={[800, 1400, 2000]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} class:list={['slide', { active: i === 0 }]} />
+        ))
+      }
+    </div>
+    <div class="hero-shade"></div>
+    <div class="container hero-content">
+      <p class="hero-eyebrow">{settings.role}</p>
+      <h1 class="script hero-name">
+        <span class="word" style="--i:0">{first}</span>
+        <span class="word" style="--i:1">{rest.join(' ')}</span>
+      </h1>
+      <p class="hero-tagline">{settings.tagline}<br /><span>{settings.institution}</span></p>
+      <div class="hero-actions">
+        <a class="btn" href={url('/lab/')}>Explore the lab <Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn-ghost hero-ghost" href={url('/posts/')}>Read the posts</a>
+      </div>
+      <div class="hero-social">
+        {
+          settings.socials.map((s) => (
+            <a href={s.url} aria-label={s.label} title={s.label}>
+              <Icon name={s.icon} size={20} />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+    <div class="hero-dots" role="tablist" aria-label="Background photo">
+      {settings.heroImages.map((_, i) => <button type="button" class:list={{ active: i === 0 }} aria-label={`Photo ${i + 1}`} data-slide={i} />)}
+    </div>
+    <a class="scroll-cue" href="#focus" aria-label="Scroll down"><Icon name="chevron-down" size={26} /></a>
+  </section>
+
+  <section id="focus" class="section">
+    <div class="container">
+      {
+        settings.stats.length > 0 && (
+          <div class="stats">
+            {settings.stats.map((s, i) => (
+              <div class="stat reveal" style={`--delay:${i * 0.08}s`}>
+                <span class="stat-value" data-count={s.value} data-suffix={s.suffix}>
+                  {s.value.toLocaleString('en-US')}
+                  {s.suffix}
+                </span>
+                <span class="stat-label">{s.label}</span>
+              </div>
+            ))}
+          </div>
+        )
+      }
+      <div class="focus reveal">
+        <p class="eyebrow">Research focus</p>
+        <div class="focus-chips">
+          {settings.focus.map((f) => <span class="chip chip-static">{f}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title reveal">
+        <h2>Latest posts</h2>
+        <a class="more-link" href={url('/posts/')}>All posts <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="grid-3">
+        {posts.map((p, i) => <PostCard post={p} class="reveal" style={`--delay:${i * 0.1}s`} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title reveal">
+        <h2>Books</h2>
+        <a class="more-link" href={url('/resources/')}>Resources <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="books-strip">
+        {
+          books.map((b, i) => (
+            <a class="book reveal" href={b.data.url} style={`--delay:${i * 0.1}s`}>
+              <Cover src={b.data.cover} alt={b.data.title} width={360} class="book-cover" />
+              <span class="book-title">{b.data.title}</span>
+              {b.data.year && <span class="book-year">{b.data.year}</span>}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title reveal">
+        <h2>Apps</h2>
+        <a class="more-link" href={url('/resources/#apps')}>All apps <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="marquee reveal" aria-label="Web apps">
+        <div class="marquee-track">
+          {
+            [...apps, ...apps].map((a, i) => (
+              <a class="app-pill" href={a.data.url} aria-hidden={i >= apps.length ? 'true' : undefined} tabindex={i >= apps.length ? -1 : undefined}>
+                <Cover src={a.data.image} alt="" width={96} class="app-thumb" />
+                <span>{a.data.title}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initHome() {
+    const hero = document.querySelector<HTMLElement>('[data-hero]');
+    if (!hero) return;
+    const slides = [...hero.querySelectorAll<HTMLElement>('.slide')];
+    const dots = [...hero.querySelectorAll<HTMLButtonElement>('.hero-dots button')];
+    let current = 0;
+    const show = (n: number) => {
+      current = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    };
+    show(Math.floor(Math.random() * slides.length));
+    dots.forEach((d) => d.addEventListener('click', () => show(Number(d.dataset.slide))));
+    const timer = window.setInterval(() => show(current + 1), 6500);
+    document.addEventListener('astro:before-swap', () => clearInterval(timer), { once: true });
+
+    // Count the stats up when they come into view
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        const el = e.target as HTMLElement;
+        const target = Number(el.dataset.count);
+        const suffix = el.dataset.suffix ?? '';
+        const start = performance.now();
+        const step = (t: number) => {
+          const p = Math.min(1, (t - start) / 1400);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US') + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(step);
+      });
+    });
+    document.querySelectorAll('[data-count]').forEach((el) => io.observe(el));
+  }
+  document.addEventListener('astro:page-load', initHome);
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+    background: #0d1520;
+  }
+
+  .hero-slides :global(.slide) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 1.6s ease, transform 8s ease-out;
+  }
+
+  .hero-slides :global(.slide.active) {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(13, 21, 32, 0.55) 0%, rgba(13, 21, 32, 0.25) 40%, rgba(13, 21, 32, 0.9) 100%),
+      radial-gradient(ellipse at 20% 60%, rgba(30, 60, 95, 0.55), transparent 60%);
+  }
+
+  .hero-content {
+    position: relative;
+    padding: calc(var(--nav-h) + 40px) 0 120px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin: 0;
+    animation: rise 0.9s var(--ease) both;
+  }
+
+  .hero-name {
+    font-size: clamp(3.6rem, 12vw, 8.5rem);
+    line-height: 1;
+    margin: 0.15em 0 0.2em;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero-name .word + .word {
+    margin-left: 0.22em;
+  }
+
+  .hero-name .word {
+    display: inline-block;
+    animation: rise 1.1s var(--ease) both;
+    animation-delay: calc(0.15s + var(--i) * 0.18s);
+  }
+
+  .hero-tagline {
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    font-weight: 300;
+    max-width: 560px;
+    margin: 0 0 32px;
+    animation: rise 1s var(--ease) 0.5s both;
+  }
+
+  .hero-tagline span {
+    font-size: 0.9em;
+    opacity: 0.75;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    animation: rise 1s var(--ease) 0.65s both;
+  }
+
+  .hero .btn {
+    background: #fff;
+    color: #0d1520;
+  }
+
+  .hero .btn:hover {
+    background: #7fb2dc;
+  }
+
+  .hero .hero-ghost {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(6px);
+  }
+
+  .hero .hero-ghost:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+  }
+
+  .hero-social {
+    display: flex;
+    gap: 18px;
+    margin-top: 36px;
+    animation: rise 1s var(--ease) 0.8s both;
+  }
+
+  .hero-social a {
+    color: #fff;
+    opacity: 0.8;
+    transition: opacity 0.2s, transform 0.2s var(--ease);
+  }
+
+  .hero-social a:hover {
+    opacity: 1;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .hero-dots {
+    position: absolute;
+    right: 24px;
+    bottom: 32px;
+    display: flex;
+    gap: 8px;
+  }
+
+  .hero-dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border-radius: 999px;
+    border: 0;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: width 0.4s var(--ease), background 0.3s;
+  }
+
+  .hero-dots button.active {
+    width: 26px;
+    background: #fff;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    translate: -50% 0;
+    color: #fff;
+    opacity: 0.7;
+    animation: bob 2.2s ease-in-out infinite;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+
+  @keyframes bob {
+    50% {
+      transform: translateY(8px);
+    }
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .stat {
+    padding: 24px;
+    border-radius: var(--radius);
+    background: linear-gradient(160deg, var(--bg-elev), var(--bg-soft));
+    border: 1px solid var(--border);
+  }
+
+  .stat-value {
+    display: block;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .focus-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 24px;
+  }
+
+  .books-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 28px;
+  }
+
+  .book {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    perspective: 800px;
+  }
+
+  .book :global(.book-cover) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 6px 12px 12px 6px;
+    box-shadow: var(--shadow);
+    transform-origin: left center;
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+
+  .book:hover :global(.book-cover) {
+    transform: rotateY(-14deg) translateY(-4px);
+    box-shadow: 18px 22px 40px -18px rgba(0, 0, 0, 0.7);
+  }
+
+  .book-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .book-year {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    animation: scroll-x 45s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes scroll-x {
+    to {
+      transform: translateX(calc(-50% - 7px));
+    }
+  }
+
+  .app-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px 8px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: border-color 0.2s, transform 0.2s var(--ease);
+  }
+
+  .app-pill:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .app-pill :global(.app-thumb) {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    object-fit: cover;
+  }
+</style>

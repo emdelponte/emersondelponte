@@ -1,0 +1,13 @@
+---
+// The E/D monogram used across the site (same drawing as the original site's navbar logo).
+interface Props {
+  size?: number;
+}
+const { size = 26 } = Astro.props;
+---
+
+<svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true">
+  <path d="M22 15V80H90" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path>
+  <path d="M45 12C85 12 95 45 95 50C95 55 85 88 45 88" stroke="currentColor" stroke-width="10" stroke-linecap="round"></path>
+  <path d="M35 68C48 45 78 30 92 25C78 40 48 75 28 75Z" fill="currentColor"></path>
+</svg>

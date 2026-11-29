@@ -1,0 +1,108 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { url, formatDate, readingTime, excerpt } from '../lib/utils';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  class?: string;
+  style?: string;
+}
+const { post, class: className, style } = Astro.props;
+const { title, date, image, lang, tags, description } = post.data;
+const summary = description || excerpt(post.body ?? '');
+---
+
+<a
+  href={url(`/posts/${post.id}/`)}
+  class:list={['card', 'post-card', className]}
+  style={style}
+  data-lang={lang}
+  data-tags={tags.join('|')}
+  data-search={`${title} ${summary} ${tags.join(' ')}`.toLowerCase()}
+>
+  <div class="thumb">
+    {image && <Image src={image} alt="" width={640} densities={[1, 1.5]} transition:name={`img-${post.id}`} />}
+    <span class="lang">{lang === 'pt' ? 'PT' : 'EN'}</span>
+  </div>
+  <div class="body">
+    <p class="meta">
+      <Icon name="calendar" size={14} />
+      {formatDate(date, lang)}
+      <span aria-hidden="true">·</span>
+      <Icon name="clock" size={14} />
+      {readingTime(post.body ?? '')} min
+    </p>
+    <h3 transition:name={`title-${post.id}`}>{title}</h3>
+    {summary && <p class="summary">{summary}</p>}
+  </div>
+</a>
+
+<style>
+  .post-card {
+    display: flex !important;
+    flex-direction: column;
+  }
+
+  .thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--bg-soft);
+  }
+
+  .thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+  }
+
+  .post-card:hover .thumb :global(img) {
+    transform: scale(1.06);
+  }
+
+  .lang {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: rgba(13, 21, 32, 0.65);
+    backdrop-filter: blur(6px);
+  }
+
+  .body {
+    padding: 18px 20px 22px;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 8px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  h3 {
+    font-size: 1.12rem;
+    margin: 0 0 8px;
+  }
+
+  .summary {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

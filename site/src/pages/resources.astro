@@ -1,0 +1,275 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cover from '../components/Cover.astro';
+import Icon from '../components/Icon.astro';
+
+const books = await Promise.all(
+  (await getCollection('books')).sort((a, b) => a.data.order - b.data.order).map(async (b) => ({ ...b, Content: (await render(b)).Content })),
+);
+const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.order);
+const appTags = [...new Set(apps.flatMap((a) => a.data.tags))].sort();
+---
+
+<BaseLayout title="Resources" description="Open books and web apps for plant disease epidemiology, phytopathometry and risk prediction.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Resources</p>
+      <h1 class="reveal">Books &amp; apps</h1>
+      <p class="reveal" style="--delay:.1s">Open books and interactive web apps built for research and teaching.</p>
+    </div>
+  </section>
+
+  <section class="container" id="books">
+    <div class="section-title reveal"><h2>Books</h2></div>
+    <div class="books">
+      {
+        books.map(({ data, Content }, i) => (
+          <article class="card book reveal" style={`--delay:${i * 0.08}s`}>
+            <a class="cover-wrap" href={data.url} aria-label={data.title}>
+              <Cover src={data.cover} alt={`Cover of ${data.title}`} width={260} class="cover" />
+            </a>
+            <div class="book-body">
+              <p class="book-meta">
+                {data.year && <span>{data.year}</span>}
+                {data.role && <span>{data.role}</span>}
+              </p>
+              <h3>
+                <a href={data.url}>{data.title}</a>
+              </h3>
+              <div class="book-text">
+                <Content />
+              </div>
+              <div class="book-links">
+                {data.links.map((l, j) => (
+                  <a class:list={['btn', { 'btn-ghost': j > 0 }]} href={l.url}>
+                    {l.label} <Icon name="arrow-up-right" size={16} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section container" id="apps">
+    <div class="section-title reveal">
+      <h2>Apps</h2>
+    </div>
+    <p class="lede reveal">Web applications developed by me or with students to support research and teaching, built with R and Shiny.</p>
+    <div class="filters reveal" role="group" aria-label="Filter apps">
+      <button type="button" class="chip" aria-pressed="true" data-app-filter="all">All</button>
+      {appTags.map((t) => <button type="button" class="chip" aria-pressed="false" data-app-filter={t}>{t}</button>)}
+    </div>
+    <div class="apps">
+      {
+        apps.map((a, i) => (
+          <a class="card app reveal" href={a.data.url} data-tags={a.data.tags.join('|')} style={`--delay:${(i % 3) * 0.08}s`}>
+            <div class="app-img">
+              <Cover src={a.data.image} alt="" width={560} />
+            </div>
+            <div class="app-body">
+              <h3>
+                {a.data.title} <Icon name="arrow-up-right" size={16} class="go" />
+              </h3>
+              <p>{a.data.description}</p>
+              <div class="app-tags">
+                {a.data.tags.map((t) => <span>{t}</span>)}
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initApps() {
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-app-filter]')];
+    const apps = [...document.querySelectorAll<HTMLElement>('.app[data-tags]')];
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        const f = chip.dataset.appFilter!;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        apps.forEach((a) => {
+          a.hidden = f !== 'all' && !(a.dataset.tags ?? '').split('|').includes(f);
+          a.classList.add('is-visible');
+        });
+      }),
+    );
+  }
+  document.addEventListener('astro:page-load', initApps);
+</script>
+
+<style>
+  .books {
+    display: grid;
+    gap: 24px;
+  }
+
+  .book {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 28px;
+    padding: 24px;
+  }
+
+  .cover-wrap {
+    perspective: 800px;
+  }
+
+  .cover-wrap :global(.cover) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 4px 10px 10px 4px;
+    box-shadow: var(--shadow);
+    transform-origin: left center;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .cover-wrap:hover :global(.cover) {
+    transform: rotateY(-14deg);
+  }
+
+  .book-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .book-meta span + span::before {
+    content: '·';
+    margin-right: 8px;
+    color: var(--text-muted);
+  }
+
+  .book h3 {
+    font-size: 1.35rem;
+    margin: 0 0 10px;
+  }
+
+  .book h3 a {
+    text-decoration: none;
+  }
+
+  .book-text {
+    color: var(--text-muted);
+  }
+
+  .book-text :global(p) {
+    margin: 0 0 1em;
+  }
+
+  .book-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .lede {
+    color: var(--text-muted);
+    max-width: 640px;
+    margin-top: -8px;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 24px;
+  }
+
+  .apps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+  }
+
+  .apps :global([hidden]) {
+    display: none !important;
+  }
+
+  .app {
+    display: flex !important;
+    flex-direction: column;
+  }
+
+  .app-img {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--bg-soft);
+  }
+
+  .app-img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.7s var(--ease);
+  }
+
+  .app:hover .app-img :global(img) {
+    transform: scale(1.06);
+  }
+
+  .app-body {
+    padding: 16px 18px 20px;
+  }
+
+  .app-body h3 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1.08rem;
+    margin: 0 0 6px;
+  }
+
+  .app-body :global(.go) {
+    color: var(--text-muted);
+    transition: transform 0.2s var(--ease), color 0.2s;
+  }
+
+  .app:hover :global(.go) {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  .app-body p {
+    margin: 0 0 12px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .app-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .app-tags span {
+    font-size: 0.72rem;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .book {
+      grid-template-columns: 1fr;
+    }
+
+    .cover-wrap {
+      max-width: 180px;
+    }
+  }
+</style>
