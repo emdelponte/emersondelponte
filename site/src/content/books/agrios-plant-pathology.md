@@ -3,7 +3,7 @@ title: Agrios' Plant Pathology, 6th edition
 year: 2024
 role: Co-editor · author of three chapters
 url: https://www.sciencedirect.com/book/edited-volume/9780128224298/agrios-plant-pathology
-cover: ../../assets/images/agrios.png
+cover: /src/assets/images/agrios.png
 links:
   - label: ScienceDirect
     url: https://www.sciencedirect.com/book/edited-volume/9780128224298/agrios-plant-pathology

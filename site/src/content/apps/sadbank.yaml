@@ -1,6 +1,6 @@
 title: "SADBank"
 description: "A curated database of Standard Area Diagrams (SADs) for aiding visual assessments."
 url: https://edelponte.shinyapps.io/sadbank
-image: ../../assets/images/app_sadbank.png
+image: /src/assets/images/app_sadbank.png
 tags: [Phytopathometry, Database]
 order: 2

@@ -1,6 +1,6 @@
 title: "Warning systems"
 description: "Calculation of severity values for Wallin and FAST warning systems."
 url: https://epidemiologiaufv.shinyapps.io/warning-systems/
-image: ../../assets/images/apps_warning_systems.png
+image: /src/assets/images/apps_warning_systems.png
 tags: [Risk prediction, Teaching]
 order: 8

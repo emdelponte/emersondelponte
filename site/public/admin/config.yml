@@ -17,9 +17,9 @@ site_url: https://emersondelponte.com
 display_url: https://emersondelponte.com
 logo_url: /favicon.svg
 
-# Shared images (apps, books, pages, home). Paths are written relative to the content files.
+# Shared images (apps, books, pages, home). Paths start with /src/assets/images (resolved from the site/ folder).
 media_folder: site/src/assets/images
-public_folder: ../../assets/images
+public_folder: /src/assets/images
 
 collections:
   - name: posts

@@ -21,11 +21,11 @@ socials:
     url: https://orcid.org/0000-0003-4398-409X
     icon: orcid
 heroImages:
-  - ../../assets/images/splash.png
-  - ../../assets/images/splash_soybean.png
-  - ../../assets/images/splash_corn.png
-  - ../../assets/images/splash_orange.png
-  - ../../assets/images/splash_banana.png
+  - /src/assets/images/splash.png
+  - /src/assets/images/splash_soybean.png
+  - /src/assets/images/splash_corn.png
+  - /src/assets/images/splash_orange.png
+  - /src/assets/images/splash_banana.png
 stats:
   - value: 170
     suffix: "+"

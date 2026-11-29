@@ -1,6 +1,6 @@
 title: "FHB risk"
 description: "Risk assessment of Fusarium head blight epidemics for municipalities in RS."
 url: https://fitopatologiaufv.shinyapps.io/giberela/
-image: ../../assets/images/apps_giberela.png
+image: /src/assets/images/apps_giberela.png
 tags: [Risk prediction, Fusarium]
 order: 9
