@@ -8,8 +8,8 @@ links:
     url: https://orcid.org/0000-0003-4398-409X
   - label: Google Scholar
     url: https://scholar.google.com.br/citations?user=LgNDabAAAAAJ&hl=en
-  - label: ResearchGate
-    url: https://www.researchgate.net/profile/Emerson-Del-Ponte/research
+  - label: LinkedIN
+    url: https://www.linkedin.com/in/emerson-m-del-ponte-61678ba1/
   - label: Lattes
     url: http://lattes.cnpq.br/9460309107496381
 portrait: /src/assets/images/delponte.jpeg
