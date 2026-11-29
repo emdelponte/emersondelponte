@@ -2,7 +2,7 @@
 title: R for Plant Disease Epidemiology (R4PDE)
 role: Author
 url: https://r4pde.netlify.app/
-cover: /src/assets/images/r4pde.png
+cover: https://r4pde.net/cover.png
 links:
   - label: Read online
     url: https://r4pde.netlify.app/
