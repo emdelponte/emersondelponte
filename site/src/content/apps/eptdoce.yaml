@@ -1,6 +1,6 @@
 title: "EPTDoce"
 description: "Inventory of Ephemeroptera, Plecoptera, and Trichoptera species in Rio Doce."
 url: https://entomologiaufv.shinyapps.io/EPTDoce/
-image: ../../assets/images/app_eptdoce.png
+image: /src/assets/images/app_eptdoce.png
 tags: [Database, Biodiversity]
 order: 10

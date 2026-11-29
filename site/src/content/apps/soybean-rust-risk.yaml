@@ -1,6 +1,6 @@
 title: "Soybean rust risk"
 description: "Risk prediction map of soybean rust based on hourly weather conditions."
 url: https://epidemiologiaufv.shinyapps.io/ferrugemsoja/
-image: ../../assets/images/app_ferrugem_soja.png
+image: /src/assets/images/app_ferrugem_soja.png
 tags: [Risk prediction]
 order: 6
