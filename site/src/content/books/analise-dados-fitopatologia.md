@@ -3,7 +3,7 @@ title: Análise e Visualização de Dados em Fitopatologia
 year: 2026
 role: Author
 url: https://emdelponte.github.io/analise-dados-fitopatologia/
-cover: https://emdelponte.github.io/analise-dados-fitopatologia/cover.png
+cover: https://emdelponte.github.io/analise-dados-fitopatologia/cover-a4.png
 links:
   - label: Read online
     url: https://emdelponte.github.io/analise-dados-fitopatologia/
